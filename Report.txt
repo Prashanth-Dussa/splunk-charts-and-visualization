@@ -1,0 +1,44 @@
+Project 6 – Splunk Charts and Visualization
+
+Objective:
+Learn how to transform raw authentication data into visual information for easier analysis and dashboard creation.
+
+Queries Used:
+
+index=* EventCode=4624
+| chart count by Logon_Type
+
+index=* EventCode=4624
+| stats count by Logon_Type
+
+index=* EventCode=4625
+| chart count by Account_Name
+
+index=* (EventCode=4624 OR EventCode=4625)
+| chart count by host
+
+index=* EventCode=4624
+| timechart count
+
+index=* (EventCode=4624 OR EventCode=4625)
+| timechart count by EventCode
+
+index=* (EventCode=4624 OR EventCode=4625)
+| timechart count by host
+
+index=* EventCode=4624
+| top Account_Name
+
+index=* (EventCode=4624 OR EventCode=4625)
+| top host
+
+index=* (EventCode=4624 OR EventCode=4625)
+| timechart span=1d count
+
+Learning:
+
+- chart creates visual summaries.
+- timechart visualizes activity over time.
+- Different chart types are useful for different purposes.
+- Area charts are effective for trend analysis.
+- Dashboards help analysts quickly identify abnormal activity.
